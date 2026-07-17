@@ -1,0 +1,5 @@
+node_modules
+database/ Docflix.sqlite
+uploads/*
+!uploads/.gitkeep
+.env

@@ -1,0 +1,14 @@
+const r = require('express').Router();
+const c = require('../controllers/admin.controller');
+const { requireAuth } = require('../middleware/auth');
+r.use(requireAuth(['admin']));
+r.get('/stats', c.stats);
+r.get('/users', c.users);
+r.get('/doctors', c.doctors);
+r.get('/reviews', c.getReviews);
+r.put('/users/:id/block', c.toggleUserBlock);
+r.delete('/users/:id', c.deleteUser);
+r.put('/doctors/:id/block', c.toggleDoctorBlock);
+r.put('/doctors/:id/approve', c.approveDoctor);
+r.put('/reviews/:id/approve', c.approveReview);
+module.exports = r;
